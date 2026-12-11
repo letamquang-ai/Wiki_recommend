@@ -43,7 +43,7 @@ class WikipediaRecommender:
     ) -> pd.DataFrame:
         """Load initial raw articles from a CSV file and apply stemming."""
         raw_csv_path = "wikirecommender/text_full.csv"
-        df = pd.read_csv(raw_csv_path).head(100)
+        df = pd.read_csv(raw_csv_path)
 
         # Support CSVs saved with wikipedia_url as index
         if "wikipedia_url" not in df.columns and df.index.name == "wikipedia_url":
