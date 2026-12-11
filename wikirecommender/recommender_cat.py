@@ -6,7 +6,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from tqdm.auto import tqdm
 from typing import List, Union, Tuple
 
-from wikirecommender.scraping import wikipedia_scrapper, wikipedia_scrapper_single_page, get_category_members
+from wikirecommender.scraping_cat import wikipedia_scrapper, wikipedia_scrapper_single_page, get_category_members
 from wikirecommender.processing import stemmer
 
 
@@ -18,12 +18,14 @@ class WikipediaRecommender:
         self.dataset = None
         self.vectorizer = None
 
-    def load_articles(self, page_count, verbose: bool = True) -> None:
+    def load_articles(self, verbose: bool = True) -> None:
         """Fetch and process articles to create a dataset with TF-IDF representation."""
-        raw_article_list = get_category_members()
-        article_list = random.sample(raw_article_list, page_count)
+        article_list = get_category_members()
         print(len(article_list))
-        df = wikipedia_scrapper(article_list, page_count, verbose=verbose)
+        df = wikipedia_scrapper(article_list, len(article_list), verbose=verbose)
+
+        df['raw_text'] = df['raw_text'].str.replace(r'[\r\n\u2028\u2029]+', ' ', regex=True).str.strip()
+
         if verbose:
             tqdm.pandas(desc="Processing articles")
             df['stemmed_words'] = df['raw_text'].progress_apply(stemmer)
@@ -36,7 +38,10 @@ class WikipediaRecommender:
         self.vectorizer = TfidfVectorizer()
         tfidf_matrix = self.vectorizer.fit_transform(df['processed_text'])
         tfidf_df = pd.DataFrame(tfidf_matrix.toarray(), columns=self.vectorizer.get_feature_names_out())
-        self.dataset = pd.concat([df[['wikipedia_url']], df[['raw_text']], tfidf_df], axis=1)
+        self.dataset = pd.concat(
+            [df[['wikipedia_url', 'raw_text', 'processed_text']], tfidf_df],
+            axis=1
+        )
 
     def _get_similarities(self, url: str) -> Tuple[np.ndarray, str]:
         """Compare a new article to the dataset using cosine similarity."""
@@ -54,8 +59,8 @@ class WikipediaRecommender:
         new_article_tfidf = self.vectorizer.transform([new_article_text]).toarray()
 
         # Ensure TF-IDF matrix includes only numerical columns
-        tfidf_columns = self.vectorizer.get_feature_names_out()  # Get the feature names from the vectorizer
-        existing_tfidf_matrix = self.dataset[tfidf_columns].values  # Select only TF-IDF feature columns
+        tfidf_columns = self.vectorizer.get_feature_names_out()
+        existing_tfidf_matrix = self.dataset[tfidf_columns].values
 
         # Compute cosine similarity between the new article and the dataset
         similarities = cosine_similarity(new_article_tfidf, existing_tfidf_matrix).flatten()
@@ -93,6 +98,9 @@ class WikipediaRecommender:
 
     def save_to_file(self, filename: str, text_only: bool = False) -> None:
         """Save the current instance to a CSV file."""
+        if self.dataset is None or self.vectorizer is None:
+            raise Exception("The dataset is not loaded. Please call load_articles() first.")
+
         # Ensure the filename has the correct extension
         if not filename.lower().endswith('.csv'):
             filename += '.csv'
@@ -100,24 +108,29 @@ class WikipediaRecommender:
         vocabulary = self.vectorizer.vocabulary_
         idf_values = self.vectorizer.idf_
 
-        # Convert to DataFrame
-
         if text_only:
-            df = self.dataset[['wikipedia_url', 'raw_text']]
+            cols = [c for c in ['wikipedia_url', 'raw_text'] if c in self.dataset.columns]
+            df = self.dataset[cols].copy()
+            df.set_index('wikipedia_url', inplace=True)
         else:
-            df = pd.DataFrame(
+            idf_row = pd.DataFrame(
                 [
                     (term, idf_values[index])
                     for term, index in sorted(vocabulary.items(), key=lambda x: x[1])
                 ],
                 columns=['term', 'idf']
-            )
-            df.set_index('term', inplace=True)
-            df = df.transpose()
-            self.dataset = self.dataset.drop(columns='raw_text')
-            df = pd.concat([df, self.dataset], axis=0)
+            ).set_index('term').transpose()
 
-        df.set_ind  ex('wikipedia_url', inplace=True)
+            # Keep only wikipedia_url and TF-IDF columns without mutating self.dataset
+            drop_cols = [c for c in ['raw_text', 'processed_text'] if c in self.dataset.columns]
+            export_dataset = self.dataset.drop(columns=drop_cols).copy()
+
+            # Align idf_row columns with export_dataset (excluding wikipedia_url)
+            data_cols = [c for c in export_dataset.columns if c != 'wikipedia_url']
+            idf_aligned = idf_row.reindex(columns=data_cols)
+
+            export_dataset = export_dataset.set_index('wikipedia_url')
+            df = pd.concat([idf_aligned, export_dataset], axis=0)
 
         df.to_csv(filename)
 
@@ -130,12 +143,17 @@ class WikipediaRecommender:
 
         df = pd.read_csv(filename, index_col='wikipedia_url')
 
-        vocabulary = df.columns
-        idf_values = df.iloc[0].values
-        dataset = df.iloc[1:]
+        non_vocab_cols = [c for c in ['raw_text', 'processed_text'] if c in df.columns]
+        vocab_cols = [c for c in df.columns if c not in non_vocab_cols]
+
+        idf_values = df[vocab_cols].iloc[0].astype(float).values
+        dataset = df.iloc[1:].copy()
+
+        for col in vocab_cols:
+            dataset[col] = pd.to_numeric(dataset[col], errors='coerce').fillna(0.0)
 
         recommender = WikipediaRecommender()
-        recommender.vectorizer = TfidfVectorizer(vocabulary=vocabulary)
+        recommender.vectorizer = TfidfVectorizer(vocabulary={term: idx for idx, term in enumerate(vocab_cols)})
         recommender.vectorizer.idf_ = idf_values
         recommender.dataset = dataset.reset_index()
 
