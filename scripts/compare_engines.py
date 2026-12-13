@@ -14,13 +14,13 @@ with patch("nltk.download"):
     from wikirecommender.processing import porter
     from wikirecommender import recommender_cat as engine
 
-CORPUS = Path(__file__).resolve().parents[1] / "wikirecommender/text_data.csv"
+CORPUS = Path(__file__).resolve().parents[1] / "wikirecommender/text_full.csv"
 CASES = [
-    ("Video games", "Super Mario Galaxy"),
-    ("Vietnamese history", "Phan Đình Phùng"),
-    ("Astronomy", "Eris (dwarf planet)"),
-    ("Sport", "Peru national football team"),
-    ("Classical music", "Mozart in Italy"),
+    ("Video games", "Super Mario Galaxy", "Super_Mario_Galaxy"),
+    ("Vietnamese history", "Phan Đình Phùng", 'Phan_%C4%90%C3%ACnh_Ph%C3%B9ng'),
+    ("Astronomy", "Eris (dwarf planet)", "Eris_(dwarf_planet)"),
+    ("Sport", "Peru national football team", "Peru_national_football_team"),
+    ("Classical music", "Mozart in Italy", "Mozart_in_Italy"),
 ]
 METHODS = {"tfidf": "TF-IDF", "tfpdf": "TF-PDF", "bm25": "BM25"}
 PREFIX = "https://en.wikipedia.org/wiki/"
@@ -45,7 +45,7 @@ def compare(corpus):
         model = WikipediaRecommender(method=method)
         with patch.object(model, "_preprocess_corpus", return_value=corpus):
             model.load_articles(verbose=False)
-        for topic, title in CASES:
+        for topic, _, title in CASES:
             url = PREFIX + title
             # Feed the exact stored text through the normal single-query pipeline.
             with patch.object(engine, "wikipedia_scrapper_single_page",

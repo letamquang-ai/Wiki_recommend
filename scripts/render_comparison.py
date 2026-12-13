@@ -80,5 +80,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, nargs="?", default=Path("comparison"))
     args = parser.parse_args()
-    path = Path(__file__).resolve().parents[1] / "wikirecommender/text_data.csv"
+    path = Path(__file__).resolve().parents[1] / "wikirecommender/text_full.csv"
     generate(args.folder, len(pd.read_csv(path, usecols=["wikipedia_url"])))

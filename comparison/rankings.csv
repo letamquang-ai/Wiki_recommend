@@ -1,0 +1,76 @@
+topic,query,engine,rank,url,score
+Video games,Super_Mario_Galaxy,TF-IDF,1,https://en.wikipedia.org/wiki/New_Super_Mario_Bros.,0.9262956213800974
+Video games,Super_Mario_Galaxy,TF-IDF,2,https://en.wikipedia.org/wiki/Super_Mario_64,0.9258229195097846
+Video games,Super_Mario_Galaxy,TF-IDF,3,https://en.wikipedia.org/wiki/Super_Mario_World,0.9002291505155727
+Video games,Super_Mario_Galaxy,TF-IDF,4,https://en.wikipedia.org/wiki/Super_Mario_All-Stars,0.8913181534076545
+Video games,Super_Mario_Galaxy,TF-IDF,5,https://en.wikipedia.org/wiki/Super_Mario_Bros.:_The_Lost_Levels,0.8399351898575192
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-IDF,1,https://en.wikipedia.org/wiki/Phan_X%C3%ADch_Long,0.4858647387435148
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-IDF,2,https://en.wikipedia.org/wiki/Vi%E1%BB%87t_Nam_Qu%E1%BB%91c_D%C3%A2n_%C4%90%E1%BA%A3ng,0.4697262665034871
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-IDF,3,https://en.wikipedia.org/wiki/Domitian,0.46816889532431805
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-IDF,4,https://en.wikipedia.org/wiki/Manuel_I_Komnenos,0.4485533155980744
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-IDF,5,https://en.wikipedia.org/wiki/Theodore_II_Laskaris,0.4273016757932125
+Astronomy,Eris_(dwarf_planet),TF-IDF,1,https://en.wikipedia.org/wiki/Pluto,0.9063138281271849
+Astronomy,Eris_(dwarf_planet),TF-IDF,2,https://en.wikipedia.org/wiki/Sedna_(dwarf_planet),0.8859949666882694
+Astronomy,Eris_(dwarf_planet),TF-IDF,3,https://en.wikipedia.org/wiki/Makemake,0.8762979848143923
+Astronomy,Eris_(dwarf_planet),TF-IDF,4,https://en.wikipedia.org/wiki/Haumea,0.8478649629870575
+Astronomy,Eris_(dwarf_planet),TF-IDF,5,https://en.wikipedia.org/wiki/Definition_of_planet,0.8392106526512468
+Sport,Peru_national_football_team,TF-IDF,1,https://en.wikipedia.org/wiki/Scotland_national_football_team,0.5740014617909012
+Sport,Peru_national_football_team,TF-IDF,2,https://en.wikipedia.org/wiki/Belgium_national_football_team,0.5693418956845022
+Sport,Peru_national_football_team,TF-IDF,3,https://en.wikipedia.org/wiki/Germany_women%27s_national_football_team,0.5562601208336788
+Sport,Peru_national_football_team,TF-IDF,4,https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final,0.4773747691413054
+Sport,Peru_national_football_team,TF-IDF,5,https://en.wikipedia.org/wiki/FIFA_World_Cup,0.47374937590956795
+Classical music,Mozart_in_Italy,TF-IDF,1,https://en.wikipedia.org/wiki/Gioachino_Rossini,0.6739399993182877
+Classical music,Mozart_in_Italy,TF-IDF,2,https://en.wikipedia.org/wiki/Jules_Massenet,0.6289357276652718
+Classical music,Mozart_in_Italy,TF-IDF,3,https://en.wikipedia.org/wiki/Bed%C5%99ich_Smetana,0.6257582504071578
+Classical music,Mozart_in_Italy,TF-IDF,4,https://en.wikipedia.org/wiki/Mozart_family_grand_tour,0.6085197292891559
+Classical music,Mozart_in_Italy,TF-IDF,5,https://en.wikipedia.org/wiki/Richard_Wagner,0.593248243134534
+Video games,Super_Mario_Galaxy,TF-PDF,1,https://en.wikipedia.org/wiki/Super_Mario_64,0.915726159956975
+Video games,Super_Mario_Galaxy,TF-PDF,2,https://en.wikipedia.org/wiki/Super_Mario_All-Stars,0.8599727032561666
+Video games,Super_Mario_Galaxy,TF-PDF,3,https://en.wikipedia.org/wiki/Katamari_Damacy,0.8460901703024158
+Video games,Super_Mario_Galaxy,TF-PDF,4,https://en.wikipedia.org/wiki/Wolfenstein_3D,0.8457073424945324
+Video games,Super_Mario_Galaxy,TF-PDF,5,https://en.wikipedia.org/wiki/Ico,0.8385100096503201
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-PDF,1,https://en.wikipedia.org/wiki/Manuel_I_Komnenos,0.9031869586948668
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-PDF,2,https://en.wikipedia.org/wiki/Sayf_al-Dawla,0.9023068515212738
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-PDF,3,https://en.wikipedia.org/wiki/Domitian,0.9005653741099212
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-PDF,4,https://en.wikipedia.org/wiki/Al-Mu%27tasim,0.8968745598655385
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,TF-PDF,5,https://en.wikipedia.org/wiki/Carl_Hans_Lody,0.8920520205698362
+Astronomy,Eris_(dwarf_planet),TF-PDF,1,https://en.wikipedia.org/wiki/Sedna_(dwarf_planet),0.8957150447192108
+Astronomy,Eris_(dwarf_planet),TF-PDF,2,https://en.wikipedia.org/wiki/Haumea,0.8912880082863002
+Astronomy,Eris_(dwarf_planet),TF-PDF,3,https://en.wikipedia.org/wiki/Makemake,0.8739200050140739
+Astronomy,Eris_(dwarf_planet),TF-PDF,4,https://en.wikipedia.org/wiki/Pluto,0.8690395291346291
+Astronomy,Eris_(dwarf_planet),TF-PDF,5,https://en.wikipedia.org/wiki/Neptune,0.8538761996899341
+Sport,Peru_national_football_team,TF-PDF,1,https://en.wikipedia.org/wiki/Belgium_national_football_team,0.793273724244267
+Sport,Peru_national_football_team,TF-PDF,2,https://en.wikipedia.org/wiki/Germany_women%27s_national_football_team,0.7634087322217827
+Sport,Peru_national_football_team,TF-PDF,3,https://en.wikipedia.org/wiki/Scotland_national_football_team,0.736332101502634
+Sport,Peru_national_football_team,TF-PDF,4,https://en.wikipedia.org/wiki/FIFA_World_Cup,0.6420462285086755
+Sport,Peru_national_football_team,TF-PDF,5,https://en.wikipedia.org/wiki/CMLL_World_Middleweight_Championship,0.6114723800428734
+Classical music,Mozart_in_Italy,TF-PDF,1,https://en.wikipedia.org/wiki/Gioachino_Rossini,0.8941281165777833
+Classical music,Mozart_in_Italy,TF-PDF,2,https://en.wikipedia.org/wiki/Mozart_family_grand_tour,0.8938685405432683
+Classical music,Mozart_in_Italy,TF-PDF,3,https://en.wikipedia.org/wiki/Cosima_Wagner,0.8893278580197103
+Classical music,Mozart_in_Italy,TF-PDF,4,https://en.wikipedia.org/wiki/Bed%C5%99ich_Smetana,0.8892982338503742
+Classical music,Mozart_in_Italy,TF-PDF,5,https://en.wikipedia.org/wiki/Gustav_Mahler,0.8832341294211401
+Video games,Super_Mario_Galaxy,BM25,1,https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time,723.3764915947671
+Video games,Super_Mario_Galaxy,BM25,2,https://en.wikipedia.org/wiki/Super_Mario_64,695.7266100613152
+Video games,Super_Mario_Galaxy,BM25,3,https://en.wikipedia.org/wiki/Final_Fantasy_VII,645.5982125897052
+Video games,Super_Mario_Galaxy,BM25,4,https://en.wikipedia.org/wiki/Mass_Effect_2,602.8950553801664
+Video games,Super_Mario_Galaxy,BM25,5,https://en.wikipedia.org/wiki/Donkey_Kong_Country,602.7701705184281
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,BM25,1,https://en.wikipedia.org/wiki/Ming_dynasty,625.2939928629465
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,BM25,2,https://en.wikipedia.org/wiki/Vi%E1%BB%87t_Nam_Qu%E1%BB%91c_D%C3%A2n_%C4%90%E1%BA%A3ng,610.0861341836644
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,BM25,3,https://en.wikipedia.org/wiki/Tang_dynasty,609.6465348758237
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,BM25,4,https://en.wikipedia.org/wiki/Genghis_Khan,583.6943569006959
+Vietnamese history,Phan_%C4%90%C3%ACnh_Ph%C3%B9ng,BM25,5,https://en.wikipedia.org/wiki/Shunzhi_Emperor,583.2495224070517
+Astronomy,Eris_(dwarf_planet),BM25,1,https://en.wikipedia.org/wiki/Makemake,957.033052992201
+Astronomy,Eris_(dwarf_planet),BM25,2,https://en.wikipedia.org/wiki/Haumea,948.55813759391
+Astronomy,Eris_(dwarf_planet),BM25,3,https://en.wikipedia.org/wiki/Pluto,914.0410232378412
+Astronomy,Eris_(dwarf_planet),BM25,4,https://en.wikipedia.org/wiki/Sedna_(dwarf_planet),899.261671377041
+Astronomy,Eris_(dwarf_planet),BM25,5,https://en.wikipedia.org/wiki/Neptune,853.7490485448956
+Sport,Peru_national_football_team,BM25,1,https://en.wikipedia.org/wiki/Belgium_national_football_team,590.7124754322728
+Sport,Peru_national_football_team,BM25,2,https://en.wikipedia.org/wiki/FIFA_World_Cup,573.9462503193645
+Sport,Peru_national_football_team,BM25,3,https://en.wikipedia.org/wiki/Seattle_Sounders_FC,569.8656989594991
+Sport,Peru_national_football_team,BM25,4,https://en.wikipedia.org/wiki/India,569.7236729022601
+Sport,Peru_national_football_team,BM25,5,https://en.wikipedia.org/wiki/Scotland_national_football_team,563.3405768145253
+Classical music,Mozart_in_Italy,BM25,1,https://en.wikipedia.org/wiki/Mozart_family_grand_tour,622.0957044055323
+Classical music,Mozart_in_Italy,BM25,2,https://en.wikipedia.org/wiki/Claudio_Monteverdi,572.9962625513692
+Classical music,Mozart_in_Italy,BM25,3,https://en.wikipedia.org/wiki/Gioachino_Rossini,572.4231637832266
+Classical music,Mozart_in_Italy,BM25,4,https://en.wikipedia.org/wiki/Messiah_(Handel),561.7830240117831
+Classical music,Mozart_in_Italy,BM25,5,https://en.wikipedia.org/wiki/Edward_Elgar,558.3777579256796
