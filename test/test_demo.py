@@ -55,3 +55,29 @@ def test_real_dataset_api(monkeypatch):
             assert url not in history
             history.append(url)
         assert client.post("/api/next",json={"history":history,"temperature":2}).status_code == 422
+
+def test_full_format_and_text_offsets(tmp_path, monkeypatch):
+    import csv
+
+    urls = ["https://en.wikipedia.org/wiki/" + name for name in ("A", "B", "C")]
+    text = tmp_path / "text_full.csv"
+    model = tmp_path / "tfidf_full.csv"
+    with text.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["wikipedia_url", "raw_text"])
+        writer.writerows(zip(urls, ['A, "first"\nline two', "Café", "Third"]))
+    with model.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerows([["", "one", "two"], ["idf", 1, 1],
+                          [urls[2], 0, 1], [urls[0], 1, 0], [urls[1], 3, 4]])
+    monkeypatch.setenv("WIKI_MODEL_PATH", str(model))
+    monkeypatch.setenv("WIKI_TEXT_PATH", str(text))
+    service = Service()
+    assert service.article("A")["text"] == 'A, "first"\nline two'
+    result = service.next([urls[0]], 0, "tfidf")
+    assert result["article"]["text"] == "Café"
+    assert result["recommendation"]["score"] == pytest.approx(.6)
+    with text.open("a", encoding="utf-8") as handle:
+        handle.write("https://en.wikipedia.org/wiki/D,Extra\n")
+    with pytest.raises(ValueError, match="URL sets"):
+        Service()
