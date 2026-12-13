@@ -11,7 +11,7 @@ from tqdm.auto import tqdm
 
 WIKI_BASE_URL = "https://en.wikipedia.org"
 API_URL = f"{WIKI_BASE_URL}/w/api.php"
-HEADERS = {"User-Agent": "wiki-recommender/1.0 (noeruchangd@gmail.com)"}
+HEADERS = {"User-Agent": "wiki-recommender/1.0 (test@gmail.com)"}
 
 
 def _title_to_url(title_or_href: str) -> str:
